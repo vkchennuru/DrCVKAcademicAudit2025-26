@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Academic Audit Dashboard — Dr. C V Krishnaveni 2025–26</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --c1:#FF6B35;--c2:#F7C59F;
+  --c3:#2EC4B6;--c4:#CBF3F0;
+  --c5:#FFBF00;--c6:#FFF3CD;
+  --c7:#E63946;--c8:#FFD6D9;
+  --c9:#6A4C93;--c10:#E8DEFF;
+  --c11:#1A936F;--c12:#D0F5EB;
+  --c13:#3A86FF;--c14:#D6E8FF;
+  --white:#FFFFFF;--dark:#1A1A2E;--text:#222;--muted:#666;
+  --bg:#F0F4FF;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);font-size:16px;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(120deg,#6A4C93 0%,#3A86FF 35%,#2EC4B6 65%,#FF6B35 100%);padding:64px 48px 56px;position:relative;overflow:hidden;}
+.hero-circles span{position:absolute;border-radius:50%;opacity:0.12;}
+.hero-circles span:nth-child(1){width:320px;height:320px;background:#fff;top:-80px;right:-80px;}
+.hero-circles span:nth-child(2){width:200px;height:200px;background:#fff;bottom:-60px;left:200px;}
+.hero-circles span:nth-child(3){width:120px;height:120px;background:#FFBF00;top:40px;left:48px;opacity:0.2;}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.22);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:30px;margin-bottom:20px;}
+.hero-name{font-family:'Poppins',sans-serif;font-size:58px;font-weight:900;color:#fff;line-height:1.05;margin-bottom:10px;text-shadow:0 2px 20px rgba(0,0,0,0.2);}
+.hero-role{font-size:18px;color:rgba(255,255,255,0.92);font-weight:600;margin-bottom:6px;}
+.hero-inst{font-size:14px;color:rgba(255,255,255,0.78);margin-bottom:44px;}
+.hero-kpis{display:flex;gap:36px;flex-wrap:wrap;}
+.kpi{text-align:center;}
+.kpi-num{font-family:'Poppins',sans-serif;font-size:60px;font-weight:900;color:#fff;line-height:1;text-shadow:0 2px 16px rgba(0,0,0,0.2);}
+.kpi-lbl{font-size:12px;font-weight:800;color:rgba(255,255,255,0.82);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;}
+
+/* ── MAIN ── */
+.main{max-width:1200px;margin:0 auto;padding:48px 24px 72px;}
+
+/* ── SECTION TITLE ── */
+.sec-title{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:var(--dark);margin:52px 0 20px;display:flex;align-items:center;gap:14px;}
+.sec-title .pill{font-size:13px;font-weight:700;padding:4px 14px;border-radius:20px;background:var(--c5);color:#7a4e00;}
+
+/* ── SPOTLIGHT CARDS (big colourful numbers) ── */
+.spotlight{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:8px;}
+@media(max-width:900px){.spotlight{grid-template-columns:repeat(2,1fr);}}
+.sp-card{border-radius:24px;padding:28px 22px;position:relative;overflow:hidden;cursor:default;transition:transform .2s;}
+.sp-card:hover{transform:translateY(-4px);}
+.sp-card::after{content:'';position:absolute;bottom:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.15);}
+.sp-icon{font-size:32px;margin-bottom:10px;}
+.sp-num{font-family:'Poppins',sans-serif;font-size:56px;font-weight:900;line-height:1;margin-bottom:6px;}
+.sp-lbl{font-size:15px;font-weight:700;line-height:1.3;}
+.sp1{background:#FF6B35;color:#fff;}
+.sp2{background:#2EC4B6;color:#fff;}
+.sp3{background:#6A4C93;color:#fff;}
+.sp4{background:#FFBF00;color:#7a4e00;}
+.sp5{background:#E63946;color:#fff;}
+.sp6{background:#3A86FF;color:#fff;}
+.sp7{background:#1A936F;color:#fff;}
+.sp8{background:#F72585;color:#fff;}
+
+/* ── INFOGRAPHIC DONUT ── */
+.infographic-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+@media(max-width:900px){.infographic-row{grid-template-columns:1fr;}}
+
+.ig-card{background:var(--white);border-radius:24px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,0.07);}
+.ig-title{font-family:'Poppins',sans-serif;font-size:16px;font-weight:800;color:var(--dark);margin-bottom:20px;}
+
+/* ── HORIZONTAL BARS ── */
+.hbar-row{display:flex;flex-direction:column;gap:12px;}
+.hbar-item{}
+.hbar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.hbar-lbl{font-size:14px;font-weight:700;color:var(--dark);}
+.hbar-val{font-size:14px;font-weight:900;color:var(--dark);}
+.hbar-track{height:16px;background:#F0F4FF;border-radius:20px;overflow:hidden;}
+.hbar-fill{height:100%;border-radius:20px;transition:width 1s ease;}
+
+/* ── PIE LEGEND ── */
+.legend-list{display:flex;flex-direction:column;gap:10px;margin-top:8px;}
+.legend-item{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;}
+.legend-dot{width:16px;height:16px;border-radius:50%;flex-shrink:0;}
+.legend-pct{margin-left:auto;font-size:15px;font-weight:900;}
+
+/* ── TIMELINE ── */
+.timeline-fancy{position:relative;padding-left:32px;}
+.timeline-fancy::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:3px;background:linear-gradient(180deg,#6A4C93,#3A86FF,#2EC4B6,#FF6B35,#FFBF00);}
+.tf-item{position:relative;margin-bottom:24px;}
+.tf-dot{position:absolute;left:-28px;top:4px;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.tf-date{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.tf-content{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+.tf-title{font-size:14px;font-weight:800;color:var(--dark);margin-bottom:3px;}
+.tf-sub{font-size:13px;color:var(--muted);}
+
+/* ── QT SERIES GRID ── */
+.qt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:900px){.qt-grid{grid-template-columns:repeat(2,1fr);}}
+.qt-card{border-radius:20px;padding:20px 18px;position:relative;overflow:hidden;transition:transform .2s;}
+.qt-card:hover{transform:translateY(-4px);}
+.qt-card::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.15);}
+.qt-badge-top{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(255,255,255,0.28);color:#fff;margin-bottom:10px;letter-spacing:1px;}
+.qt-name{font-family:'Poppins',sans-serif;font-size:18px;font-weight:900;color:#fff;margin-bottom:4px;}
+.qt-topic{font-size:13px;font-weight:700;color:rgba(255,255,255,0.88);margin-bottom:8px;line-height:1.4;}
+.qt-dates{font-size:12px;color:rgba(255,255,255,0.75);}
+.qt-grade{display:inline-block;margin-top:8px;background:rgba(255,255,255,0.22);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:10px;}
+
+/* ── ZENODO GRID ── */
+.zenodo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:900px){.zenodo-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.zenodo-grid{grid-template-columns:1fr;}}
+.zen-card{background:var(--white);border-radius:18px;padding:18px;box-shadow:0 2px 14px rgba(0,0,0,0.07);border-top:5px solid var(--c1);transition:transform .2s;}
+.zen-card:hover{transform:translateY(-3px);}
+.zen-card:nth-child(2n){border-top-color:var(--c3);}
+.zen-card:nth-child(3n){border-top-color:var(--c9);}
+.zen-card:nth-child(4n){border-top-color:var(--c5);}
+.zen-icon{font-size:22px;margin-bottom:8px;}
+.zen-title{font-size:14px;font-weight:800;color:var(--dark);line-height:1.4;margin-bottom:6px;}
+.zen-stat{display:flex;gap:12px;}
+.zen-s{font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px;}
+.zen-views{background:#FFF3CD;color:#7a4e00;}
+.zen-dl{background:#D0F5EB;color:#0a4a30;}
+
+/* ── HIGHLIGHT CARDS ── */
+.hlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:700px){.hlight-grid{grid-template-columns:1fr;}}
+.hl-card{border-radius:22px;padding:26px;}
+.hl-head{font-family:'Poppins',sans-serif;font-size:17px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.hl-item{padding:9px 0;border-bottom:1px solid rgba(0,0,0,0.07);font-size:14px;font-weight:600;line-height:1.5;display:flex;gap:8px;}
+.hl-item:last-child{border-bottom:none;}
+.hl-bullet{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+
+.hl-orange{background:#FFF4EF;} .hl-orange .hl-head{color:#C04000;} .hl-orange .hl-bullet{background:#FF6B35;} .hl-orange .hl-item{color:#5a2000;}
+.hl-teal{background:#EDFAF8;} .hl-teal .hl-head{color:#145e58;} .hl-teal .hl-bullet{background:#2EC4B6;} .hl-teal .hl-item{color:#0d3e3b;}
+.hl-purple{background:#F3EEFF;} .hl-purple .hl-head{color:#3d2070;} .hl-purple .hl-bullet{background:#6A4C93;} .hl-purple .hl-item{color:#2d1850;}
+.hl-blue{background:#EBF3FF;} .hl-blue .hl-head{color:#0a3a80;} .hl-blue .hl-bullet{background:#3A86FF;} .hl-blue .hl-item{color:#082050;}
+.hl-yellow{background:#FFFAE0;} .hl-yellow .hl-head{color:#7a4e00;} .hl-yellow .hl-bullet{background:#FFBF00;} .hl-yellow .hl-item{color:#4a2e00;}
+.hl-red{background:#FFF0F1;} .hl-red .hl-head{color:#8b0010;} .hl-red .hl-bullet{background:#E63946;} .hl-red .hl-item{color:#5a0008;}
+.hl-green{background:#EDFFF5;} .hl-green .hl-head{color:#0a4a28;} .hl-green .hl-bullet{background:#1A936F;} .hl-green .hl-item{color:#063018;}
+
+/* ── ACTIVITY TABLE ── */
+.act-table{width:100%;border-collapse:collapse;font-size:14px;}
+.act-table thead th{background:var(--dark);color:#fff;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;padding:14px 16px;text-align:left;letter-spacing:.5px;}
+.act-table thead th:first-child{border-radius:14px 0 0 0;}
+.act-table thead th:last-child{border-radius:0 14px 0 0;}
+.act-table tbody tr:nth-child(even){background:#F6F8FF;}
+.act-table tbody tr:hover{background:#EBF3FF;}
+.act-table td{padding:12px 16px;border-bottom:1px solid #E8EDF8;vertical-align:top;line-height:1.5;font-weight:600;}
+.act-table tr:last-child td{border-bottom:none;}
+.badge{display:inline-block;border-radius:12px;padding:4px 12px;font-size:12px;font-weight:800;}
+.b1{background:#FFE0D5;color:#C04000;}
+.b2{background:#CBF3F0;color:#0e6b63;}
+.b3{background:#FFE8B0;color:#7a4e00;}
+.b4{background:#E8DEFF;color:#3d2070;}
+.b5{background:#FFD6E0;color:#8b0010;}
+.b6{background:#D6E8FF;color:#0a3a80;}
+.b7{background:#D0F5EB;color:#0a4a28;}
+
+/* ── AWARDS ROW ── */
+.awards-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:700px){.awards-row{grid-template-columns:1fr;}}
+.award-card{border-radius:22px;padding:24px;text-align:center;position:relative;overflow:hidden;}
+.award-card::before{content:'🏆';font-size:48px;display:block;margin-bottom:10px;}
+.award-card:nth-child(1){background:linear-gradient(135deg,#FFBF00,#FF8C00);color:#fff;}
+.award-card:nth-child(2){background:linear-gradient(135deg,#6A4C93,#3A86FF);color:#fff;}
+.award-card:nth-child(3){background:linear-gradient(135deg,#2EC4B6,#1A936F);color:#fff;}
+.award-title{font-family:'Poppins',sans-serif;font-size:16px;font-weight:800;margin-bottom:6px;}
+.award-org{font-size:13px;opacity:0.88;font-weight:600;}
+.award-date{font-size:12px;opacity:0.75;margin-top:4px;font-weight:700;}
+
+/* ── EXPERTISE TAGS ── */
+.tag-wall{display:flex;flex-wrap:wrap;gap:10px;}
+.etag{border-radius:30px;padding:10px 22px;font-size:15px;font-weight:800;transition:transform .15s;}
+.etag:hover{transform:scale(1.05);}
+
+/* ── FOOTER ── */
+.footer{background:linear-gradient(120deg,#1A1A2E,#16213e,#0f3460);border-radius:28px;padding:36px 48px;margin-top:52px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-name{font-family:'Poppins',sans-serif;font-size:24px;color:#fff;font-weight:900;}
+.footer-sub{font-size:13px;color:rgba(255,255,255,0.55);margin-top:6px;font-weight:600;}
+.footer-badge{background:linear-gradient(120deg,#FF6B35,#FFBF00);color:#fff;border-radius:30px;padding:12px 28px;font-size:15px;font-weight:900;box-shadow:0 4px 20px rgba(255,107,53,0.4);}
+
+/* ── STAT STRIP ── */
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:700px){.stat-strip{grid-template-columns:repeat(2,1fr);}}
+.ss-card{background:var(--white);border-radius:20px;padding:22px;box-shadow:0 2px 16px rgba(0,0,0,0.07);text-align:center;border-bottom:5px solid;}
+.ss-num{font-family:'Poppins',sans-serif;font-size:40px;font-weight:900;line-height:1;}
+.ss-lbl{font-size:13px;font-weight:700;color:var(--muted);margin-top:6px;}
+.ss1{border-color:#FF6B35;} .ss1 .ss-num{color:#FF6B35;}
+.ss2{border-color:#2EC4B6;} .ss2 .ss-num{color:#2EC4B6;}
+.ss3{border-color:#6A4C93;} .ss3 .ss-num{color:#6A4C93;}
+.ss4{border-color:#FFBF00;} .ss4 .ss-num{color:#FFBF00;}
+
+@media print{body{background:#fff;} .hero,.qt-card,.award-card{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO BANNER ═══ -->
+<div class="hero">
+  <div class="hero-circles"><span></span><span></span><span></span></div>
+  <div class="hero-inner">
+    <div class="hero-tag">⭐ Academic Audit Report · 2025–26</div>
+    <div class="hero-name">Dr. C V Krishnaveni</div>
+    <div class="hero-role">Lecturer in Computer Science & IQAC Coordinator</div>
+    <div class="hero-inst">SKR & SKR Government College for Women (Autonomous), Kadapa, Andhra Pradesh – 516001 &nbsp;|&nbsp; cvkrishnaveni19@gmail.com</div>
+    <div class="hero-kpis">
+      <div class="kpi"><div class="kpi-num">49</div><div class="kpi-lbl">Total Activities</div></div>
+      <div class="kpi"><div class="kpi-num">7</div><div class="kpi-lbl">Sections</div></div>
+      <div class="kpi"><div class="kpi-num">20+</div><div class="kpi-lbl">Publications & OERs</div></div>
+      <div class="kpi"><div class="kpi-num">8</div><div class="kpi-lbl">QT FDPs (MeitY)</div></div>
+      <div class="kpi"><div class="kpi-num">3</div><div class="kpi-lbl">Awards Won</div></div>
+      <div class="kpi"><div class="kpi-num">3,000+</div><div class="kpi-lbl">Zenodo Views</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══ SPOTLIGHT NUMBERS ═══ -->
+<div class="sec-title">🎯 Activity Spotlight <span class="pill">By Category</span></div>
+<div class="spotlight">
+  <div class="sp-card sp1"><div class="sp-icon">🏫</div><div class="sp-num">6</div><div class="sp-lbl">Events Organised</div></div>
+  <div class="sp-card sp2"><div class="sp-icon">🎓</div><div class="sp-num">13</div><div class="sp-lbl">FDPs & Workshops Attended</div></div>
+  <div class="sp-card sp3"><div class="sp-icon">🎤</div><div class="sp-num">4</div><div class="sp-lbl">Resource Person / Conference</div></div>
+  <div class="sp-card sp4"><div class="sp-icon">📚</div><div class="sp-num">17</div><div class="sp-lbl">Publications & OERs</div></div>
+  <div class="sp-card sp5"><div class="sp-icon">🌱</div><div class="sp-num">3</div><div class="sp-lbl">Student & Extension</div></div>
+  <div class="sp-card sp6"><div class="sp-icon">🏆</div><div class="sp-num">3</div><div class="sp-lbl">Awards & Recognitions</div></div>
+  <div class="sp-card sp7"><div class="sp-icon">⚙️</div><div class="sp-num">3</div><div class="sp-lbl">Admin & IQAC Duties</div></div>
+  <div class="sp-card sp8"><div class="sp-icon">⚛️</div><div class="sp-num">8</div><div class="sp-lbl">Quantum Tech Certificates</div></div>
+</div>
+
+<!-- ═══ QUICK STATS ═══ -->
+<div class="sec-title">📊 Impact at a Glance</div>
+<div class="stat-strip">
+  <div class="ss-card ss1"><div class="ss-num">3,000+</div><div class="ss-lbl">Total Zenodo Views</div></div>
+  <div class="ss-card ss2"><div class="ss-num">12</div><div class="ss-lbl">Zenodo Uploads</div></div>
+  <div class="ss-card ss3"><div class="ss-num">2</div><div class="ss-lbl">Books on Amazon</div></div>
+  <div class="ss-card ss4"><div class="ss-num">240+</div><div class="ss-lbl">QT Training Hours (MeitY)</div></div>
+</div>
+
+<!-- ═══ INFOGRAPHIC ROW ═══ -->
+<div class="sec-title">📈 Visual Analytics</div>
+<div class="infographic-row">
+
+  <!-- BAR CHART -->
+  <div class="ig-card">
+    <div class="ig-title">🔵 Activity Distribution</div>
+    <div class="hbar-row">
+      <div class="hbar-item">
+        <div class="hbar-top"><span class="hbar-lbl">Publications & OERs</span><span class="hbar-val">17</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:linear-gradient(90deg,#FF6B35,#FFBF00);"></div></div>
+      </div>
+      <div class="hbar-item">
+        <div class="hbar-top"><span class="hbar-lbl">FDPs Attended</span><span class="hbar-val">13</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:76%;background:linear-gradient(90deg,#2EC4B6,#3A86FF);"></div></div>
+      </div>
+      <div class="hbar-item">
+        <div class="hbar-top"><span class="hbar-lbl">Events Organised</span><span class="hbar-val">6</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:35%;background:linear-gradient(90deg,#6A4C93,#F72585);"></div></div>
+      </div>
+      <div class="hbar-item">
+        <div class="hbar-top"><span class="hbar-lbl">Resource Person</span><span class="hbar-val">4</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:24%;background:linear-gradient(90deg,#E63946,#FF6B35);"></div></div>
+      </div>
+      <div class="hbar-item">
+        <div class="hbar-top"><span class="hbar-lbl">Awards</span><span class="hbar-val">3</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:18%;background:linear-gradient(90deg,#FFBF00,#FF8C00);"></div></div>
+      </div>
+      <div class="hbar-item">
+        <div class="hbar-top"><span class="hbar-lbl">Student & Ext.</span><span class="hbar-val">3</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:18%;background:linear-gradient(90deg,#1A936F,#2EC4B6);"></div></div>
+      </div>
+      <div class="hbar-item">
+        <div class="hbar-top"><span class="hbar-lbl">Admin / IQAC</span><span class="hbar-val">3</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:18%;background:linear-gradient(90deg,#3A86FF,#6A4C93);"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE PIE LEGEND -->
+  <div class="ig-card">
+    <div class="ig-title">🟠 Category Share (49 Activities)</div>
+    <svg viewBox="0 0 220 220" width="100%" style="max-height:200px;display:block;margin:0 auto 16px;">
+      <!-- Donut segments hand-calculated -->
+      <!-- Publications 17/49=34.7% → 124.9° -->
+      <circle cx="110" cy="110" r="75" fill="none" stroke="#FF6B35" stroke-width="36" stroke-dasharray="166 314" stroke-dashoffset="0" transform="rotate(-90 110 110)"/>
+      <!-- FDPs 13/49=26.5% → 95.5° -->
+      <circle cx="110" cy="110" r="75" fill="none" stroke="#2EC4B6" stroke-width="36" stroke-dasharray="127 353" stroke-dashoffset="-166" transform="rotate(-90 110 110)"/>
+      <!-- Organised 6/49=12.2% --> 
+      <circle cx="110" cy="110" r="75" fill="none" stroke="#6A4C93" stroke-width="36" stroke-dasharray="59 421" stroke-dashoffset="-293" transform="rotate(-90 110 110)"/>
+      <!-- Resource 4/49=8.2% -->
+      <circle cx="110" cy="110" r="75" fill="none" stroke="#E63946" stroke-width="36" stroke-dasharray="39 441" stroke-dashoffset="-352" transform="rotate(-90 110 110)"/>
+      <!-- Awards 3/49 -->
+      <circle cx="110" cy="110" r="75" fill="none" stroke="#FFBF00" stroke-width="36" stroke-dasharray="29 451" stroke-dashoffset="-391" transform="rotate(-90 110 110)"/>
+      <!-- Student 3/49 -->
+      <circle cx="110" cy="110" r="75" fill="none" stroke="#1A936F" stroke-width="36" stroke-dasharray="29 451" stroke-dashoffset="-420" transform="rotate(-90 110 110)"/>
+      <!-- Admin 3/49 -->
+      <circle cx="110" cy="110" r="75" fill="none" stroke="#3A86FF" stroke-width="36" stroke-dasharray="29 451" stroke-dashoffset="-449" transform="rotate(-90 110 110)"/>
+      <text x="110" y="104" text-anchor="middle" font-size="22" font-weight="900" fill="#1A1A2E" font-family="Poppins,sans-serif">49</text>
+      <text x="110" y="124" text-anchor="middle" font-size="11" fill="#666" font-family="Nunito,sans-serif" font-weight="700">Activities</text>
+    </svg>
+    <div class="legend-list">
+      <div class="legend-item"><div class="legend-dot" style="background:#FF6B35;"></div>Publications & OERs<span class="legend-pct" style="color:#FF6B35;">34.7%</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#2EC4B6;"></div>FDPs Attended<span class="legend-pct" style="color:#2EC4B6;">26.5%</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#6A4C93;"></div>Events Organised<span class="legend-pct" style="color:#6A4C93;">12.2%</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E63946;"></div>Resource Person<span class="legend-pct" style="color:#E63946;">8.2%</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#FFBF00;"></div>Awards / Student / Admin<span class="legend-pct" style="color:#FFBF00;">18.4%</span></div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="ig-card">
+    <div class="ig-title">📅 Activity Timeline</div>
+    <div class="timeline-fancy">
+      <div class="tf-item">
+        <div class="tf-dot" style="background:#6A4C93;"></div>
+        <div class="tf-date" style="color:#6A4C93;">Jun – Jul 2025</div>
+        <div class="tf-content"><div class="tf-title">Workshops & Awards</div><div class="tf-sub">Cybersecurity & AI Workshop · AI Tools Workshop · Academic Excellence Award (MRES-2025)</div></div>
+      </div>
+      <div class="tf-item">
+        <div class="tf-dot" style="background:#3A86FF;"></div>
+        <div class="tf-date" style="color:#3A86FF;">Aug – Sep 2025</div>
+        <div class="tf-content"><div class="tf-title">QT-00/01 & National Events</div><div class="tf-sub">QT-00 & 01 FDP · IPR Seminar · NPTEL Quantum · Independence Day Quiz · IQAC Award</div></div>
+      </div>
+      <div class="tf-item">
+        <div class="tf-dot" style="background:#2EC4B6;"></div>
+        <div class="tf-date" style="color:#2EC4B6;">Oct – Nov 2025</div>
+        <div class="tf-content"><div class="tf-title">QT-02, 03 & 04 + IKS FDP</div><div class="tf-sub">QT-02 · QT-03 & 04 · National FDP on IKS (ACT Academy) · Prompt Engineering Workshop</div></div>
+      </div>
+      <div class="tf-item">
+        <div class="tf-dot" style="background:#FF6B35;"></div>
+        <div class="tf-date" style="color:#FF6B35;">Dec 2025 – Jan 2026</div>
+        <div class="tf-content"><div class="tf-title">Books Published & QT-05/06</div><div class="tf-sub">Python & AI books on Amazon · QT-05 Computation · QT-06 Communication · Excel Hub</div></div>
+      </div>
+      <div class="tf-item">
+        <div class="tf-dot" style="background:#FFBF00;"></div>
+        <div class="tf-date" style="color:#b07700;">Feb – Mar 2026</div>
+        <div class="tf-content"><div class="tf-title">12 Zenodo Uploads + QT-07</div><div class="tf-sub">QT-07 Sensing · SDSET-2026 Paper · Taylor & Francis Webinar · 12 Zenodo OERs · IQAC Seminar</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AWARDS ═══ -->
+<div class="sec-title">🏆 Awards & Recognitions</div>
+<div class="awards-row">
+  <div class="award-card">
+    <div class="award-title">Academic Excellence Award</div>
+    <div class="award-org">MRES-2025 International E-Conference · ACT Academy & Asian Research Association</div>
+    <div class="award-date">05 July 2025</div>
+  </div>
+  <div class="award-card">
+    <div class="award-title">Top 5 in International Best Teacher Award </div>
+    <div class="award-org">In recognition of clearing 3 Rounds of Interviews for Internal Best Teacher Award </div>
+    <div class="award-date">July 2025</div>
+  </div>
+  <div class="award-card">
+    <div class="award-title">IQAC Coordinator Award</div>
+    <div class="award-org">NRC Level RTI Programmem & Dept. of Urdu Best Practice — SKR & SKR GCW(A), Kadapa</div>
+    <div class="award-date">01 August 2025</div>
+  </div>
+</div>
+
+<!-- ═══ QT SERIES ═══ -->
+<div class="sec-title">⚛️ Quantum Technologies FDP Series <span class="pill">MeitY · AICTE · MNIT Jaipur · APSCHE — All Graded EXCELLENT</span></div>
+<div class="qt-grid">
+  <div class="qt-card" style="background:linear-gradient(135deg,#6A4C93,#9B72CF);">
+    <div class="qt-badge-top">QT-00 & 01</div>
+    <div class="qt-name">Foundations</div>
+    <div class="qt-topic">Quantum Computing & Applications</div>
+    <div class="qt-dates">18 Aug – 11 Sep 2025 · 40 hrs · 3 Credits</div>
+    <div class="qt-grade">⭐ Excellent</div>
+  </div>
+  <div class="qt-card" style="background:linear-gradient(135deg,#3A86FF,#74B3FF);">
+    <div class="qt-badge-top">QT-02</div>
+    <div class="qt-name">Foundations</div>
+    <div class="qt-topic">Quantum Technologies</div>
+    <div class="qt-dates">19 Sep – 16 Oct 2025 · 40 hrs · 3 Credits</div>
+    <div class="qt-grade">⭐ Excellent</div>
+  </div>
+  <div class="qt-card" style="background:linear-gradient(135deg,#2EC4B6,#1A936F);">
+    <div class="qt-badge-top">QT-03 & 04</div>
+    <div class="qt-name">Programming Lab</div>
+    <div class="qt-topic">Basic Quantum Programming & Technologies Lab</div>
+    <div class="qt-dates">27 Oct – 29 Nov 2025 · 60 hrs · 3 Credits</div>
+    <div class="qt-grade">⭐ Excellent</div>
+  </div>
+  <div class="qt-card" style="background:linear-gradient(135deg,#FF6B35,#FF8C00);">
+    <div class="qt-badge-top">QT-05</div>
+    <div class="qt-name">Computation</div>
+    <div class="qt-topic">Quantum Computation</div>
+    <div class="qt-dates">8–31 Dec 2025 · 40 hrs · 3 Credits</div>
+    <div class="qt-grade">⭐ Excellent</div>
+  </div>
+  <div class="qt-card" style="background:linear-gradient(135deg,#E63946,#F72585);">
+    <div class="qt-badge-top">QT-06</div>
+    <div class="qt-name">Communication</div>
+    <div class="qt-topic">Quantum Communication</div>
+    <div class="qt-dates">5–31 Jan 2026 · 40 hrs · 3 Credits</div>
+    <div class="qt-grade">⭐ Excellent</div>
+  </div>
+  <div class="qt-card" style="background:linear-gradient(135deg,#FFBF00,#FF8C00);">
+    <div class="qt-badge-top">QT-07</div>
+    <div class="qt-name">Sensing</div>
+    <div class="qt-topic">Quantum Sensing</div>
+    <div class="qt-dates">6–28 Feb 2026 · 40 hrs · 3 Credits</div>
+    <div class="qt-grade" style="color:#7a4e00;">⭐ Excellent</div>
+  </div>
+  <div class="qt-card" style="background:linear-gradient(135deg,#1A936F,#2EC4B6);">
+    <div class="qt-badge-top">NPTEL</div>
+    <div class="qt-name">Qiskit</div>
+    <div class="qt-topic">Quantum Computing & Qiskit with Marksheet</div>
+    <div class="qt-dates">September 2025 · IIT Certified</div>
+    <div class="qt-grade">⭐ Certified</div>
+  </div>
+  <div class="qt-card" style="background:linear-gradient(135deg,#3A86FF,#6A4C93);">
+    <div class="qt-badge-top">ExcelR</div>
+    <div class="qt-name">Quantum FDP</div>
+    <div class="qt-topic">FDP on Quantum Computing · ICFAI / Khalsa / Bharati Vidyapeeth</div>
+    <div class="qt-dates">8–12 Dec 2025 · Cert No: EXCELR-110787</div>
+    <div class="qt-grade">⭐ Certified</div>
+  </div>
+</div>
+
+<!-- ═══ ZENODO ═══ -->
+<div class="sec-title">📖 Zenodo Open Educational Resources <span class="pill">12 Uploads · 3,000+ Views</span></div>
+<div class="zenodo-grid">
+  <div class="zen-card"><div class="zen-icon">📡</div><div class="zen-title">Infrastructure & Platforms for Building Applications using AI (Ch 1)</div><div class="zen-stat"><span class="zen-s zen-views">👁 1,208 views</span><span class="zen-s zen-dl">⬇ 1,145</span></div></div>
+  <div class="zen-card"><div class="zen-icon">🗂️</div><div class="zen-title">Foundations of Data — Types, Ethics & Utility in Building AI Applications (Ch 2)</div><div class="zen-stat"><span class="zen-s zen-views">👁 254 views</span><span class="zen-s zen-dl">⬇ 232</span></div></div>
+  <div class="zen-card"><div class="zen-icon">🔄</div><div class="zen-title">The AI Data Pipeline: From Collection to Model Readiness (Ch 3)</div><div class="zen-stat"><span class="zen-s zen-views">👁 157 views</span><span class="zen-s zen-dl">⬇ 150</span></div></div>
+  <div class="zen-card"><div class="zen-icon">🧮</div><div class="zen-title">AAI Lab Manual — Maths, Physics, Chemistry & Mathematical Sciences</div><div class="zen-stat"><span class="zen-s zen-views">👁 698 views</span><span class="zen-s zen-dl">⬇ 649</span></div></div>
+  <div class="zen-card"><div class="zen-icon">💻</div><div class="zen-title">AAI Lab Manual — CS, Data Science, AI, Cognitive Systems, Cloud & Data Analytics</div><div class="zen-stat"><span class="zen-s zen-views">👁 718 views</span><span class="zen-s zen-dl">⬇ 570</span></div></div>
+  <div class="zen-card"><div class="zen-icon">⚛️</div><div class="zen-title">Qiskit Quantum Playground — Interactive Quantum Learning Framework v1.0.0</div><div class="zen-stat"><span class="zen-s zen-views">👁 20 views</span><span class="zen-s zen-dl">Software</span></div></div>
+  <div class="zen-card"><div class="zen-icon">📊</div><div class="zen-title">AAI Lab Manual — Commerce & Management (B.Com / BBA)</div><div class="zen-stat"><span class="zen-s zen-views">👁 319 views</span><span class="zen-s zen-dl">⬇ 252</span></div></div>
+  <div class="zen-card"><div class="zen-icon">📘</div><div class="zen-title">Applications of AI — Maths, Physics, Chemistry & Mathematical Sciences (Book)</div><div class="zen-stat"><span class="zen-s zen-views">👁 261 views</span><span class="zen-s zen-dl">⬇ 207</span></div></div>
+  <div class="zen-card"><div class="zen-icon">📜</div><div class="zen-title">AAI Lab Manual — Humanities (History, Economics, Political Science, Linguistics)</div><div class="zen-stat"><span class="zen-s zen-views">Open Draft</span></div></div>
+  <div class="zen-card"><div class="zen-icon">🌿</div><div class="zen-title">AAI Lab Manual — Botany, Zoology, Biotechnology, Microbiology & Life Sciences</div><div class="zen-stat"><span class="zen-s zen-views">👁 229 views</span><span class="zen-s zen-dl">⬇ 105</span></div></div>
+  <div class="zen-card"><div class="zen-icon">📈</div><div class="zen-title">Mastering Excel: Beginner, Intermediate, and Advanced Levels (Book)</div><div class="zen-stat"><span class="zen-s zen-views">👁 184 views</span><span class="zen-s zen-dl">⬇ 165</span></div></div>
+  <div class="zen-card"><div class="zen-icon">🧠</div><div class="zen-title">Machine Unlearning: A Comprehensive Survey and Unified Framework (Preprint)</div><div class="zen-stat"><span class="zen-s zen-views">👁 41 views</span><span class="zen-s zen-dl">⬇ 21</span></div></div>
+</div>
+
+<!-- ═══ SECTION HIGHLIGHTS ═══ -->
+<div class="sec-title">✨ Section Highlights</div>
+<div class="hlight-grid">
+  <div class="hl-card hl-orange">
+    <div class="hl-head">🏫 Events Organised (6)</div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Cybersecurity & AI Tools Workshop — 18 Jun 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>IQAC Programme for Teaching Staff — 24 Jun 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>National Workshop on AI Tools in Education — 08 Jul 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>National FDP on IKS with ACT Academy — 13–17 Oct 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>FDP on Quantum Computing with ExcelR — 8–12 Dec 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>International IQAC Seminar — 04 Mar 2026</div></div>
+  </div>
+  <div class="hl-card hl-purple">
+    <div class="hl-head">📚 Books & OER Commons</div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Python Programming for Beginners — Amazon CA, Dec 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>AI Prompt Engineering Handbook — Amazon USA, Jan 2026 · ASIN B0GCXGPNXW</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>AI Prompt Engineering Playground (6 levels, 70 hrs, 100 exercises) — OER Commons, Feb 2026</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Applications of AI — OER Commons, Feb 2026</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Excel Learning Hub Course — Notion Platform, Jan 2026</div></div>
+  </div>
+  <div class="hl-card hl-blue">
+    <div class="hl-head">🎤 Resource Person & Conferences (4)</div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>AI Applications in Daily Life — GDC Vempalli, 28 Jun 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>International Webinar on AI/ML/DL — GDC Avanigadda, 07 Mar 2026</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Paper: Green Computing for Energy-Efficient Data Centers — SDSET-2026, MANUU Polytechnic Kadapa, 12–13 Feb 2026</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Maths & AI in Shaping India's Economic Future — 04 Mar 2026</div></div>
+  </div>
+  <div class="hl-card hl-teal">
+    <div class="hl-head">🌐 Key FDPs & Workshops Attended</div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>National Level Seminar on IPR — 8 Sep 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Prompt Engineering Applications Workshop — Oct 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>78th Independence Day National Level Online Quiz — 15 Aug 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Taylor & Francis Webinar — Maximize Your Research Impact — 18 Feb 2026 · APSCHE</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Mathematics & AI in Shaping India's Economic Future — 04 Mar 2026</div></div>
+  </div>
+  <div class="hl-card hl-green">
+    <div class="hl-head">⚙️ Admin, IQAC & Student Activities</div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Integration of AI Training for staff — Jul 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>GCTA 2026 Calendar Release — Jan 2026</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Karma Yogi Certificate — iGOT Platform — Jul 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Yogandhra 2025 — Yoga Day — 27 Jun 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Extension Activities — Sakshi / Vaartha newspaper — Aug 2025</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>AI Tools Learning Materials for students — Jul 2025</div></div>
+  </div>
+  <div class="hl-card hl-yellow">
+    <div class="hl-head">📊 Download Impact (Top OERs)</div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Infrastructure & Platforms for AI (Ch 1) — 1,145 downloads</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>AAI Lab Manual CS/AI/DS — 570 downloads</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>AAI Lab Manual Maths/Physics — 649 downloads</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>AAI Lab Manual Commerce & Management — 252 downloads</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Mastering Excel Book — 165 downloads</div></div>
+    <div class="hl-item"><div class="hl-bullet"></div><div>Applications of AI (Maths/Physics/Chemistry Book) — 207 downloads</div></div>
+  </div>
+</div>
+
+<!-- ═══ FULL TABLE ═══ -->
+<div class="sec-title">📋 Complete Activity Register <span class="pill">49 Activities</span></div>
+<div style="background:var(--white);border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+  <table class="act-table">
+    <thead><tr><th style="width:38px;">#</th><th>Activity</th><th style="width:120px;">Date</th><th style="width:130px;">Section</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>One Day Workshop on Cybersecurity & AI Tools</td><td>18 Jun 2025</td><td><span class="badge b1">Organised</span></td></tr>
+      <tr><td>2</td><td>IQAC Programme for Teaching Staff</td><td>24 Jun 2025</td><td><span class="badge b1">Organised</span></td></tr>
+      <tr><td>3</td><td>One Day National Workshop on Integration of AI Tools in Education</td><td>08 Jul 2025</td><td><span class="badge b1">Organised</span></td></tr>
+      <tr><td>4</td><td>National FDP on IKS — Integrating Indian Knowledge Systems in Education and Sustainable Sciences (ACT Academy)</td><td>13–17 Oct 2025</td><td><span class="badge b1">Organised</span></td></tr>
+      <tr><td>5</td><td>FDP on Quantum Computing with ExcelR (ICFAI / Khalsa / Bharati Vidyapeeth)</td><td>8–12 Dec 2025</td><td><span class="badge b1">Organised</span></td></tr>
+      <tr><td>6</td><td>International Seminar from IQAC</td><td>04 Mar 2026</td><td><span class="badge b1">Organised</span></td></tr>
+      <tr><td>7</td><td>National Level Seminar on IPR</td><td>8 Sep 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>8</td><td>NPTEL — Quantum Computing & Qiskit (with Marksheet)</td><td>Sep 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>9</td><td>QT-00 & 01 FDP — Foundations of Quantum Computing & Applications (MNIT/APSCHE/MeitY) · Excellent · 40 hrs</td><td>18 Aug – 11 Sep 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>10</td><td>QT-02 FDP — Foundations of Quantum Technologies (MNIT/APSCHE/MeitY) · Excellent · 40 hrs</td><td>19 Sep – 16 Oct 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>11</td><td>QT-03 & 04 FDP — Basic Quantum Programming and Technologies Lab (MNIT/APSCHE/MeitY/IBM) · Excellent · 60 hrs</td><td>27 Oct – 29 Nov 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>12</td><td>FDP on Quantum Computing by ExcelR · Cert No: EXCELR-110787</td><td>8–12 Dec 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>13</td><td>QT-05 FDP — Quantum Computation (MNIT/APSCHE/MeitY/IBM) · Excellent · 40 hrs</td><td>8–31 Dec 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>14</td><td>Prompt Engineering Applications Workshop</td><td>Oct 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>15</td><td>QT-06 FDP — Quantum Communication (MNIT/APSCHE/MeitY/IBM) · Excellent · 40 hrs</td><td>5–31 Jan 2026</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>16</td><td>QT-07 FDP — Quantum Sensing (MNIT/APSCHE/MeitY/IBM) · Excellent · 40 hrs</td><td>6–28 Feb 2026</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>17</td><td>Taylor & Francis Webinar — Maximize Your Research Impact and Access (APSCHE collaboration)</td><td>18 Feb 2026</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>18</td><td>78th Independence Day National Level Online Quiz — IQAC, SKR & SKR GCW(A)</td><td>15 Aug 2025</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>19</td><td>Mathematics & AI in Shaping India's Economic Future — SKR & SKR GCW(A)</td><td>04 Mar 2026</td><td><span class="badge b2">Attended</span></td></tr>
+      <tr><td>20</td><td>Resource Person — AI Applications in Daily Life, GDC Vempalli</td><td>28 Jun 2025</td><td><span class="badge b3">Resource Person</span></td></tr>
+      <tr><td>21</td><td>Resource Person — International Webinar on AI/ML/DL, GDC Avanigadda</td><td>07 Mar 2026</td><td><span class="badge b3">Resource Person</span></td></tr>
+      <tr><td>22</td><td>Paper Presentation — Green Computing Approach for Energy-Efficient Data Centers in Viksit Bharat (SDSET-2026, MANUU Polytechnic Kadapa)</td><td>12–13 Feb 2026</td><td><span class="badge b3">Resource Person</span></td></tr>
+      <tr><td>23</td><td>Participated — Mathematics & AI in Shaping India's Economic Future</td><td>04 Mar 2026</td><td><span class="badge b3">Resource Person</span></td></tr>
+      <tr><td>24</td><td>Book: Python Programming for Beginners (with T V Sai Sudharshini) — Amazon CA</td><td>Dec 2025</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>25</td><td>Book: AI Prompt Engineering Handbook (with T V Sai Sudharshini) — Amazon USA · ASIN B0GCXGPNXW</td><td>Jan 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>26</td><td>Zenodo: Infrastructure & Platforms for Building Applications using AI (Ch 1) · 1,208 views</td><td>Feb 5, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>27</td><td>Zenodo: Foundations of Data — Types, Ethics & Utility in Building AI Applications (Ch 2)</td><td>Feb 6, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>28</td><td>Zenodo: The AI Data Pipeline — From Collection to Model Readiness (Ch 3)</td><td>Feb 6, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>29</td><td>Zenodo: AAI Lab Solution Manual — Maths, Physics, Chemistry & Mathematical Sciences · 649 downloads</td><td>Feb 6, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>30</td><td>Zenodo: AAI Lab Solution Manual — CS, Data Science, AI, Cognitive Systems, Cloud & Data Analytics · 570 downloads</td><td>Feb 11, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>31</td><td>Zenodo: Mastering Excel — Beginner, Intermediate and Advanced Levels (Book)</td><td>Feb 3, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>32</td><td>Zenodo: Machine Unlearning — A Comprehensive Survey and Unified Framework (Preprint)</td><td>Feb 4, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>33</td><td>Zenodo: Qiskit Quantum Playground — Interactive Quantum Learning Framework v1.0.0 (Software)</td><td>Feb 15, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>34</td><td>Zenodo: AAI Lab Solution Manual — Commerce & Management (B.Com / BBA) · 252 downloads</td><td>Feb 21, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>35</td><td>Zenodo: AAI Lab Solution Manual — Botany, Zoology, Biotechnology, Microbiology & Life Sciences</td><td>Feb 20, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>36</td><td>Zenodo: Applications of AI — Maths, Physics, Chemistry & Mathematical Sciences (Book) · 207 downloads</td><td>Feb 23, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>37</td><td>Zenodo: AAI Lab Solution Manual — Humanities (History, Economics, Political Science, Linguistics)</td><td>Feb 24, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>38</td><td>OER Commons: AI Prompt Engineering Playground (6 levels, 70 hrs, 100 exercises) · CC BY 4.0</td><td>Feb 19, 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>39</td><td>OER Commons: Applications of AI — Applicable to Mathematics, Physics, Chemistry & Mathematical Sciences</td><td>Feb 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>40</td><td>Excel Learning Hub Course — Notion Platform</td><td>Jan 2026</td><td><span class="badge b4">Publication</span></td></tr>
+      <tr><td>41</td><td>Yogandhra 2025 — Yoga Day Participation</td><td>27 Jun 2025</td><td><span class="badge b5">Student/Ext</span></td></tr>
+      <tr><td>42</td><td>2025–26 Extension Activities — Sakshi / Vaartha newspaper coverage</td><td>Aug 2025</td><td><span class="badge b5">Student/Ext</span></td></tr>
+      <tr><td>43</td><td>AI Tools Learning Materials prepared for students</td><td>Jul 2025</td><td><span class="badge b5">Student/Ext</span></td></tr>
+      <tr><td>44</td><td>Academic Excellence Award — MRES-2025 International E-Conference, ACT Academy</td><td>05 Jul 2025</td><td><span class="badge b6">Award</span></td></tr>
+      <tr><td>45</td><td>Academic Research Award</td><td>Jul 2025</td><td><span class="badge b6">Award</span></td></tr>
+      <tr><td>46</td><td>Award as IQAC Coordinator — NRC Level RTI Programme</td><td>01 Aug 2025</td><td><span class="badge b6">Award</span></td></tr>
+      <tr><td>47</td><td>Integration of AI Training / Presentation for staff</td><td>Jul 2025</td><td><span class="badge b7">Admin/IQAC</span></td></tr>
+      <tr><td>48</td><td>GCTA 2026 Calendar Release</td><td>Jan 2026</td><td><span class="badge b7">Admin/IQAC</span></td></tr>
+      <tr><td>49</td><td>Karma Yogi Certificate — iGOT Platform</td><td>Jul 2025</td><td><span class="badge b7">Admin/IQAC</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ EXPERTISE TAGS ═══ -->
+<div class="sec-title">🌟 Key Expertise Areas</div>
+<div class="tag-wall">
+  <div class="etag" style="background:#FF6B35;color:#fff;">⚛️ Quantum Computing</div>
+  <div class="etag" style="background:#2EC4B6;color:#fff;">🤖 Artificial Intelligence</div>
+  <div class="etag" style="background:#FFBF00;color:#7a4e00;">📚 OER Development</div>
+  <div class="etag" style="background:#E63946;color:#fff;">🧠 Machine Learning</div>
+  <div class="etag" style="background:#6A4C93;color:#fff;">💬 Prompt Engineering</div>
+  <div class="etag" style="background:#3A86FF;color:#fff;">🏛️ IQAC Coordination</div>
+  <div class="etag" style="background:#1A936F;color:#fff;">🔬 Research & Publications</div>
+  <div class="etag" style="background:#F72585;color:#fff;">🎓 FDP Facilitation</div>
+  <div class="etag" style="background:#FF8C00;color:#fff;">📊 Data Science</div>
+  <div class="etag" style="background:#4361EE;color:#fff;">🐍 Python Programming</div>
+  <div class="etag" style="background:#06D6A0;color:#fff;">🌿 Green Computing</div>
+  <div class="etag" style="background:#8338EC;color:#fff;">📡 Quantum Sensing</div>
+  <div class="etag" style="background:#FB5607;color:#fff;">🧮 Machine Unlearning</div>
+  <div class="etag" style="background:#3A86FF;color:#fff;">📈 Excel & Spreadsheets</div>
+  <div class="etag" style="background:#2EC4B6;color:#fff;">🔮 Qiskit / Quantum Programming</div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <div>
+    <div class="footer-name">Dr. C V Krishnaveni</div>
+    <div class="footer-sub">Academic Audit · SKR & SKR GCW(A), Kadapa, Andhra Pradesh · June 2025 – March 2026 · © Dr. C V Krishnaveni CC BY 4.0</div>
+  </div>
+  <div class="footer-badge">🎯 49 Activities · 7 Sections · 3,000+ Zenodo Views</div>
+</div>
+
+</div><!-- /main -->
+</body>
+</html>
